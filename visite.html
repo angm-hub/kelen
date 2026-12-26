@@ -13,7 +13,7 @@
 *{box-sizing:border-box}html{background:#0b0c0d;color:#fff;-webkit-text-size-adjust:100%}body{margin:0;font:400 17px/1.5 K,system-ui,sans-serif}
 h1,h2,h3,p,ol{margin:0;padding:0}button,a{font:inherit;color:inherit}
 :focus-visible{outline:3px solid #fff;outline-offset:4px;box-shadow:0 0 0 7px #0b0c0d}
-#film{position:relative;height:1560vh;height:1560svh}
+#film{position:relative;height:1680vh;height:1680svh}
 #cadre{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:#0b0c0d}
 #toile{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s;outline-offset:-6px}
 .pret #toile{opacity:1}
@@ -25,8 +25,8 @@ h1,h2,h3,p,ol{margin:0;padding:0}button,a{font:inherit;color:inherit}
 .libre .carte{opacity:0!important;visibility:hidden!important}
 .carte h1,.carte h2{font-weight:700;font-size:clamp(34px,4.6vw,66px);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
 .carte p{margin-top:14px;font-size:clamp(16px,1.35vw,20px);max-width:34em;color:#EDEFF0;text-wrap:pretty}
-.b{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:0;border-radius:2px;background:#fff;color:#111;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;transition:background .2s}
-.b:hover{background:#D9DCDE}.b.v{background:rgba(12,13,14,.72);color:#fff}.b.v:hover{background:#000}
+.b{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:1px solid rgba(10,11,12,.5);border-radius:2px;background:#fff;color:#111;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;transition:background .2s}
+.b:hover{background:#D9DCDE}.b.v{background:rgba(12,13,14,.72);color:#fff;border-color:transparent}.b.v:hover{background:#000}
 .ac{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 #allumer.fait{visibility:hidden}
 /* la ligne : le seul repère de la page */
@@ -42,7 +42,7 @@ h1,h2,h3,p,ol{margin:0;padding:0}button,a{font:inherit;color:inherit}
 #haut .b{min-height:44px;padding:0 18px;font-size:15px}
 #promener{display:inline-flex}#jour,#sortir{display:none!important}.libre #jour,.libre #sortir{display:inline-flex!important}.libre #promener{display:none}.debut #promener,.fini #promener{visibility:hidden}
 #lieux{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:14px var(--bord) max(18px,env(safe-area-inset-bottom));display:none;background:rgba(10,11,12,.78)}
-.libre #lieux{display:block}#lieux p{font-size:15px;color:#DADDDF;margin-bottom:10px}#lieux nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.libre #lieux{display:block}#lieux p{font-size:15px;color:#DADDDF;margin-bottom:10px}#lieux nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent)}#lieux nav::after{content:"";flex:none;width:26px}#lieux nav::-webkit-scrollbar{display:none}
 #lieux button{flex:none;min-height:44px;padding:0 16px;border:1px solid #6d7376;background:none;border-radius:2px;color:#fff;font-weight:600;font-size:15px;cursor:pointer}#lieux button:hover{border-color:#fff}#lieux button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
 /* la suite */
 #suite{background:#C6C9CB;color:#141414;padding:clamp(72px,10vw,150px) var(--bord)}
@@ -69,26 +69,27 @@ h1,h2,h3,p,ol{margin:0;padding:0}button,a{font:inherit;color:inherit}
   <div class="carte" data-a="-1" data-b=".55"><h1>Allumez la&nbsp;ligne.</h1><p id="noir">Le salon est dessiné, il attend dans le noir.</p><div class="ac"><button class="b" id="allumer">Allumer</button></div></div>
   <div class="carte" data-a=".62" data-b="1.35"><h2>Kelen veut dire «&nbsp;un&nbsp;».</h2><p>En dioula. On en a fait une ligne de lumière, qui traverse tout le salon.</p></div>
   <div class="carte" data-a="2.05" data-b="2.85"><h2>Suivez-la.</h2><p>Elle part de la vitrine et va jusqu’au mur du fond. Les fauteuils sont de chaque côté, le passage reste libre dessous.</p></div>
-  <div class="carte" data-a="3.05" data-b="3.85"><h2>Un seul objet orange.</h2><p>Le canapé, assez grand pour se voir de la rue. <span style="white-space:nowrap">Au-dessus</span>, une raie de coupe en très gros plan.</p></div>
-  <div class="carte" data-a="4.05" data-b="4.85"><h2>Deux fauteuils en&nbsp;vitrine.</h2><p>Depuis le trottoir, on vous regarde travailler.</p></div>
-  <div class="carte" data-a="5.05" data-b="5.85"><h2>Un miroir, un&nbsp;trait.</h2><p>Tout ce qui coupe, coiffe ou rase est rangé dans la servante. Le miroir reste nu.</p></div>
-  <div class="carte" data-a="6.05" data-b="7.3"><h2>Le vert, c’est l’intime.</h2><p>Pour le soin des pieds, on tire le rideau. Ni la salle ni la rue ne voient le client.</p></div>
-  <div class="carte" data-a="7.65" data-b="8.25"><h2>La ligne finit ici.</h2><p>Elle descend jusqu’au sol, à côté du nom et de la table des mains.</p></div>
-  <div class="carte" data-a="8.8" data-b="9.35"><h2>Une pièce toute verte.</h2><p>Les WC, murs et plafond. Le même vert que le rideau.</p></div>
-  <div class="carte" data-a="11.1" data-b="99"><h2>À vous de&nbsp;marcher.</h2><p>Le salon entier, sans son toit. Entrez, regardez partout, passez du jour à la nuit.</p><div class="ac"><button class="b" data-promener>Visiter librement</button></div></div>
+  <div class="carte" data-a="3.05" data-b="3.85"><h2>Un seul objet orange.</h2><p>Le canapé, face à la rue, dans un coin rien que pour l’attente. <span style="white-space:nowrap">Au-dessus</span>, une raie de coupe en très gros plan. À côté, le café.</p></div>
+  <div class="carte" data-a="4.05" data-b="4.85"><h2>L’accueil, à droite en&nbsp;entrant.</h2><p>Le comptoir fait face à la porte. Derrière lui, les produits à emporter.</p></div>
+  <div class="carte" data-a="5.05" data-b="5.75"><h2>Trois fauteuils à&nbsp;droite.</h2><p>Un mètre cinquante au moins d’un fauteuil au suivant, de centre à centre.</p></div>
+  <div class="carte" data-a="6.05" data-b="6.85"><h2>Une lumière sans&nbsp;ombre.</h2><p>Un plafond lumineux au-dessus de chaque fauteuil, un trait de chaque côté du miroir.</p></div>
+  <div class="carte" data-a="7.05" data-b="7.65"><h2>La ligne finit ici.</h2><p>Elle descend jusqu’au sol, à côté du nom.</p></div>
+  <div class="carte" data-a="8.2" data-b="8.75"><h2>Une pièce toute verte.</h2><p>Les WC, murs et plafond.</p></div>
+  <div class="carte" data-a="9.0" data-b="10.5"><h2>Le vert, c’est l’intime.</h2><p>Pour les pieds et les mains, une pièce à part, à côté des WC. Porte fermée, on y est au calme. À confirmer sur place : la pièce reste à mesurer.</p></div>
+  <div class="carte" data-a="12.1" data-b="99"><h2>À vous de&nbsp;marcher.</h2><p>Le salon entier, sans son toit. Entrez, regardez partout, passez du jour à la nuit.</p><div class="ac"><button class="b" data-promener>Visiter librement</button></div></div>
   <div id="fil" aria-hidden="true"></div>
-  <div id="lieux"><p>Glissez pour regarder, touchez le sol pour avancer.</p><nav aria-label="Aller à"><button data-lieu="accueil" aria-pressed="false">L’accueil</button><button data-lieu="vitrine" aria-pressed="false">Postes 3 et 4</button><button data-lieu="postes" aria-pressed="false">Postes 1 et 2</button><button data-lieu="pieds" aria-pressed="false">Les pieds</button><button data-lieu="mains" aria-pressed="false">Les mains</button><button data-lieu="wc" aria-pressed="false">Les WC</button></nav></div>
+  <div id="lieux"><p>Glissez pour regarder, touchez le sol pour avancer.</p><nav aria-label="Aller à"><button data-lieu="attente" aria-pressed="false">L’attente</button><button data-lieu="accueil" aria-pressed="false">L’accueil</button><button data-lieu="vitrine" aria-pressed="false">Postes 3, 4 et 5</button><button data-lieu="postes" aria-pressed="false">Postes 1 et 2</button><button data-lieu="fond" aria-pressed="false">Le fond</button><button data-lieu="pieds" aria-pressed="false">Pieds et mains</button><button data-lieu="wc" aria-pressed="false">Les WC</button></nav></div>
 </div>
 </section>
 <section id="suite">
   <h2>Et maintenant, on le construit.</h2>
   <ol><li><h3>On mesure</h3><p>Une visite, toutes les pièces.</p></li><li><h3>On choisit</h3><p>Matières et couleurs, échantillons en main.</p></li><li><h3>On chiffre</h3><p>Chaque objet, chaque artisan.</p></li><li><h3>On ouvre</h3><p>La ligne s’allume pour de vrai.</p></li></ol>
-  <a class="b" href="./">Voir les dix pièces en images</a>
+  <a class="b" href="./">Voir le salon en images</a>
   <small>Images 3D d’intention. Les teintes se valident sur échantillon, les objets peuvent varier légèrement. KELEN Hair Studio, projet d’aménagement intérieur, décembre 2026.</small>
   <p id="signature"><b>© 2026 Bizzy. Tous droits réservés.</b><br>Aménagement, plan, textes et images 3D conçus par Bizzy. Toute reproduction, diffusion ou utilisation, même partielle, est interdite sans son accord écrit. Le nom KELEN Hair Studio reste la propriété de son titulaire.</p>
 </section>
 </main>
-<script>window.KELEN_POIDS=8161453</script>
+<script>window.KELEN_POIDS=8582823</script>
 <script type="module" src="visite/visite.js"></script>
 </body>
 </html>
